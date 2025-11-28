@@ -1,0 +1,87 @@
+UNIT-1 
+import React from "react"; 
+ 
+func on Student(props) { 
+  return <h2>Student Name: {props.name}</h2>; 
+} 
+ 
+func on App() { 
+  return ( 
+    <div> 
+      <h1>React Fundamentals</h1> 
+      <Student name="Sandali" /> 
+    </div> 
+  ); 
+} 
+ 
+export default App; 
+ 
+UNIT-2 
+ 
+import React, { useState } from "react"; 
+ 
+func on Counter() { 
+  const [count, setCount] = useState(0); 
+ 
+  return ( 
+    <div> 
+      <h2>Count: {count}</h2> 
+      <bu on onClick={() => setCount(count + 1)}> 
+        Increment 
+      </bu on> 
+    </div> 
+  ); 
+} 
+ 
+export default Counter; 
+ 
+ 
+UNIT-3 
+ 
+import React, { useEffect, useState } from "react"; 
+import axios from "axios"; 
+ 
+func on Users() { 
+  const [users, setUsers] = useState([]); 
+ 
+  useEffect(() => { 
+    axios.get("h ps://jsonplaceholder.typicode.com/users") 
+      .then(res => setUsers(res.data)); 
+  }, []); 
+  return ( 
+    <div> 
+      <h2>User List</h2> 
+      <ul> 
+        {users.map(user => ( 
+          <li key={user.id}>{user.name}</li> 
+        ))} 
+      </ul> 
+    </div> 
+  ); 
+} 
+export default Users; 
+UNIT-4 
+const h p = require("h p"); 
+const server = h p.createServer((req, res) => { 
+res.write("Hello from Node.js Server"); 
+res.end(); 
+}); 
+server.listen(3000, () => { 
+console.log("Server running on port 3000"); 
+}); 
+UNIT-5 
+const express = require("express"); 
+const app = express(); 
+// REST API endpoint 
+app.get("/api/message", (req, res) => { 
+res.status(200).json({ 
+message: "Welcome to RESTful API using Node.js and Express.js" 
+}); 
+}); 
+// Server start 
+app.listen(3000, () => { 
+console.log("Server running on port 3000"); 
+}); 
+ 
+ 
+ 
